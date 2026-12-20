@@ -1,0 +1,31 @@
+name: Auto Upload YouTube Short
+
+on:
+  schedule:
+    - cron: '0 13 * * *'   # Har kuni 13:00 UTC (Toshkentda 18:00)
+  workflow_dispatch:        # Qo'lda sinab ko'rish tugmasi
+
+jobs:
+  build-and-upload:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Kodi yuklab olish
+        uses: actions/checkout@v4
+
+      - name: Python o'rnatish
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: FFmpeg o'rnatish
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+
+      - name: Kutubxonalarni o'rnatish
+        run: pip install -r requirements.txt
+
+      - name: Videoni yasash va yuklash
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: python main.py
