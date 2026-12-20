@@ -1,26 +1,30 @@
 [
   {
-    "day": "1-KUN",
-    "amount": "$10",
-    "text": "Bugun menda atigi 10 dollar bor, lekin maqsadim katta.",
-    "image": "assets/scene1.png"
+    "day": "1-SAHNA",
+    "amount": "0:00",
+    "text": "Quyoshli o‘rmonda kichik quyoncha Bobo yangi do‘st qidirib yurardi.",
+    "image": "assets/kid1.png",
+    "min_duration": 9.0
   },
   {
-    "day": "10-KUN",
-    "amount": "$150",
-    "text": "Birinchi buyurtmalar keldi va daromad 15 barobar oshdi!",
-    "image": "assets/scene2.png"
+    "day": "2-SAHNA",
+    "amount": "0:09",
+    "text": "Birdan u yaltiroq sariq yulduzchani topib oldi!",
+    "image": "assets/kid2.png",
+    "min_duration": 9.0
   },
   {
-    "day": "20-KUN",
-    "amount": "$1,200",
-    "text": "Endi men tizim qurdim va pul o'zi ishlay boshladi.",
-    "image": "assets/scene3.png"
+    "day": "3-SAHNA",
+    "amount": "0:18",
+    "text": "Yulduzcha Boboga kulib: «Kel, birga sakrab o‘ynaymiz!» — dedi.",
+    "image": "assets/kid3.png",
+    "min_duration": 9.5
   },
   {
-    "day": "30-KUN",
-    "amount": "$5,000",
-    "text": "O'ttiz kun ichida natija shunday bo'ldi. Davom etamizmi?",
-    "image": "assets/scene4.png"
+    "day": "4-SAHNA",
+    "amount": "0:28",
+    "text": "Ular kamalak ostida kuylashdi. Xayrli kun, do‘stlar!",
+    "image": "assets/kid4.png",
+    "min_duration": 9.5
   }
 ]
