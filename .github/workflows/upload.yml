@@ -2,11 +2,16 @@ name: Auto Upload YouTube Short
 
 on:
   schedule:
-    - cron: '0 13 * * *'   # Har kuni 13:00 UTC (Toshkentda 18:00)
-  workflow_dispatch:        # Qo'lda sinab ko'rish tugmasi
+    - cron: "0 13 * * *"
+  workflow_dispatch:
+    inputs:
+      quote_index:
+        description: "quotes.json ichidagi iqtibos indeksi (0, 1, 2...)"
+        required: false
+        default: "0"
 
 jobs:
-  build-and-upload:
+  build-video:
     runs-on: ubuntu-latest
     steps:
       - name: Kodi yuklab olish
@@ -15,7 +20,7 @@ jobs:
       - name: Python o'rnatish
         uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
+          python-version: "3.11"
 
       - name: FFmpeg o'rnatish
         run: sudo apt-get update && sudo apt-get install -y ffmpeg
@@ -23,9 +28,14 @@ jobs:
       - name: Kutubxonalarni o'rnatish
         run: pip install -r requirements.txt
 
-      - name: Videoni yasash va yuklash
+      - name: Videoni yasash
         env:
-          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
-          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
-          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          QUOTE_INDEX: ${{ github.event.inputs.quote_index || '0' }}
         run: python main.py
+
+      - name: Videoni artifact sifatida saqlash
+        uses: actions/upload-artifact@v4
+        with:
+          name: youtube-short-video
+          path: output.mp4
+          if-no-files-found: error
