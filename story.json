@@ -1,0 +1,26 @@
+[
+  {
+    "day": "1-KUN",
+    "amount": "$10",
+    "text": "Bugun menda atigi 10 dollar bor, lekin maqsadim katta.",
+    "image": "assets/scene1.png"
+  },
+  {
+    "day": "10-KUN",
+    "amount": "$150",
+    "text": "Birinchi buyurtmalar keldi va daromad 15 barobar oshdi!",
+    "image": "assets/scene2.png"
+  },
+  {
+    "day": "20-KUN",
+    "amount": "$1,200",
+    "text": "Endi men tizim qurdim va pul o'zi ishlay boshladi.",
+    "image": "assets/scene3.png"
+  },
+  {
+    "day": "30-KUN",
+    "amount": "$5,000",
+    "text": "O'ttiz kun ichida natija shunday bo'ldi. Davom etamizmi?",
+    "image": "assets/scene4.png"
+  }
+]
